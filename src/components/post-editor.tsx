@@ -94,7 +94,7 @@ export function PostEditor() {
                   key={format}
                   type="button"
                   onClick={() => patch({ format })}
-                  className={`h-11 rounded-full border ${draft.format === format ? "border-primary bg-primary text-primary-foreground" : "border-border bg-card"}`}
+                  className={`h-11 rounded-full border text-sm font-bold ${draft.format === format ? (format === "video" ? "border-transparent bg-pop text-ink" : "border-transparent bg-cobalt text-white") : "border-border bg-white"}`}
                 >
                   {format === "video" ? "Video" : "Carrusel"}
                 </button>
@@ -110,7 +110,7 @@ export function PostEditor() {
                   key={status}
                   type="button"
                   onClick={() => patch({ status: status as Status })}
-                  className={`rounded-full px-3 py-2 text-sm ${draft.status === status ? "bg-primary text-primary-foreground" : "bg-secondary"}`}
+                  className={`rounded-full px-3 py-2 text-sm font-bold ${draft.status === status ? "bg-ink text-white" : "bg-muted text-ink"}`}
                 >
                   {STATUS_LABEL[status]}
                 </button>

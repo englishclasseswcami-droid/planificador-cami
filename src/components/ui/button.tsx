@@ -4,14 +4,15 @@ import * as React from "react";
 import { cn } from "@/lib/cn";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full text-base font-medium transition-colors disabled:pointer-events-none disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full text-base font-bold transition-colors disabled:pointer-events-none disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pop",
   {
     variants: {
       variant: {
-        default: "bg-primary text-primary-foreground hover:bg-[#9a4330]",
-        secondary: "bg-secondary text-secondary-foreground hover:bg-[#ead3c4]",
-        ghost: "hover:bg-secondary",
-        destructive: "bg-destructive text-white hover:bg-[#7d2e28]",
+        default: "bg-ink text-white hover:bg-[#2c2c2c]",
+        secondary: "bg-white text-ink ring-1 ring-border hover:bg-muted",
+        lime: "bg-pop text-ink hover:bg-[#c6ef2e]",
+        ghost: "hover:bg-muted",
+        destructive: "bg-destructive text-white hover:bg-[#9d2e2a]",
       },
       size: {
         default: "h-11 px-5",

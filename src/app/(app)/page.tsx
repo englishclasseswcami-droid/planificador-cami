@@ -1,5 +1,5 @@
-import { WeekView } from "@/components/week-view";
+import { CalendarView } from "@/components/calendar-view";
 
-export default function WeekPage() {
-  return <WeekView />;
+export default function CalendarPage() {
+  return <CalendarView />;
 }

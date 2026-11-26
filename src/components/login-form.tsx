@@ -78,7 +78,7 @@ export function LoginForm() {
 
   return (
     <main className="mx-auto flex min-h-full w-full max-w-sm flex-col justify-center px-5 py-12">
-      <p className="font-serif text-4xl">Hola, Cami</p>
+      <p className="text-4xl font-extrabold tracking-tight">Hola, <span className="font-serif font-medium italic">Cami</span></p>
       <p className="mt-2 text-muted-foreground">Tu semana de TikTok e Instagram, en un solo lugar.</p>
       <form onSubmit={enter} className="mt-8 space-y-4">
         <div className="space-y-1.5">
@@ -100,7 +100,7 @@ export function LoginForm() {
           {show ? "Ocultar contraseña" : "Ver contraseña"}
         </button>
         {error ? <p className="text-sm text-destructive">{error}</p> : null}
-        {notice ? <p className="text-sm text-[#2f5b46]">{notice}</p> : null}
+        {notice ? <p className="rounded-2xl bg-pop px-3 py-2 text-sm font-bold text-ink">{notice}</p> : null}
         <Button type="submit" className="w-full" disabled={sending}>
           {sending ? "Entrando…" : "Entrar"}
         </Button>

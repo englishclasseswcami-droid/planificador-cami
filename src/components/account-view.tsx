@@ -45,7 +45,7 @@ export function AccountView() {
 
   return (
     <div className="space-y-4">
-      <h1 className="font-serif text-3xl">Tu cuenta</h1>
+      <h1 className="text-4xl font-extrabold tracking-tight">Tu <span className="font-serif font-medium italic">cuenta</span></h1>
       <p className="text-sm leading-6 text-muted-foreground">
         Entrás con {OWNER_EMAIL}. Para cambiar la contraseña, escribí la actual y la nueva dos veces. Si la cambiás,
         en el otro dispositivo vas a entrar de nuevo. Los posts quedan guardados: el celular y la computadora muestran
@@ -91,7 +91,7 @@ export function AccountView() {
           {show ? "Ocultar contraseñas" : "Ver contraseñas"}
         </button>
         {message ? <p className="text-sm text-destructive">{message}</p> : null}
-        {saved ? <p className="text-sm text-[#2f5b46]">Listo, ya quedó guardada.</p> : null}
+        {saved ? <p className="rounded-2xl bg-pop px-3 py-2 text-sm font-bold text-ink">Listo, ya quedó guardada.</p> : null}
         <Button type="submit" disabled={saving}>
           {saving ? "Guardando…" : "Guardar"}
         </Button>

@@ -15,7 +15,7 @@ function DialogContent({
 }: React.ComponentProps<typeof DialogPrimitive.Content>) {
   return (
     <DialogPrimitive.Portal>
-      <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-[#2c241f]/40" />
+      <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-ink/45" />
       <DialogPrimitive.Content
         className={cn(
           "fixed z-50 flex flex-col bg-card text-foreground shadow-xl outline-none",
@@ -32,7 +32,7 @@ function DialogContent({
 }
 
 function DialogTitle({ className, ...props }: React.ComponentProps<typeof DialogPrimitive.Title>) {
-  return <DialogPrimitive.Title className={cn("font-serif text-2xl text-foreground", className)} {...props} />;
+  return <DialogPrimitive.Title className={cn("font-serif text-3xl italic text-foreground", className)} {...props} />;
 }
 
 function DialogDescription({

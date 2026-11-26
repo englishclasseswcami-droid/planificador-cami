@@ -1,5 +1,5 @@
-import { MonthView } from "@/components/month-view";
+import { CalendarView } from "@/components/calendar-view";
 
 export default function MonthPage() {
-  return <MonthView />;
+  return <CalendarView initialMode="mes" />;
 }

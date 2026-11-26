@@ -1,8 +1,8 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, Outfit } from "next/font/google";
+import { Bricolage_Grotesque, Fraunces } from "next/font/google";
 import "./globals.css";
 
-const outfit = Outfit({
+const outfit = Bricolage_Grotesque({
   subsets: ["latin"],
   variable: "--font-outfit",
   display: "swap",
@@ -10,6 +10,7 @@ const outfit = Outfit({
 
 const fraunces = Fraunces({
   subsets: ["latin"],
+  style: ["normal", "italic"],
   variable: "--font-fraunces",
   display: "swap",
 });
@@ -23,7 +24,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f4efe7",
+  themeColor: "#f6f3ec",
   width: "device-width",
   initialScale: 1,
 };
