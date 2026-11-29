@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque, Fraunces } from "next/font/google";
+import { RecoveryRedirect } from "@/components/recovery-redirect";
 import "./globals.css";
 
 const outfit = Bricolage_Grotesque({
@@ -32,7 +33,10 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="es" className={`${outfit.variable} ${fraunces.variable} h-full`}>
-      <body className="min-h-full bg-background font-sans text-foreground antialiased">{children}</body>
+      <body className="min-h-full bg-background font-sans text-foreground antialiased">
+        <RecoveryRedirect />
+        {children}
+      </body>
     </html>
   );
 }

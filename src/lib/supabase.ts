@@ -33,6 +33,11 @@ type IdeaRow = {
 
 let client: SupabaseClient | null = null;
 
+function authFlowType(): "implicit" | "pkce" {
+  if (typeof window === "undefined") return "implicit";
+  return new URLSearchParams(window.location.search).get("code") ? "pkce" : "implicit";
+}
+
 export function getSupabase() {
   if (client) return client;
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
@@ -43,6 +48,7 @@ export function getSupabase() {
       persistSession: true,
       autoRefreshToken: true,
       detectSessionInUrl: true,
+      flowType: authFlowType(),
     },
   });
   return client;

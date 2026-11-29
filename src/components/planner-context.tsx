@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import { blankPost } from "@/lib/validators";
+import { shouldLeaveForReset, resetUrlPreservingCallback } from "@/lib/recovery";
 import { getSupabase, mapIdea, mapPost, OWNER_EMAIL, postToRow } from "@/lib/supabase";
 import type { Idea, IdeaInput, Post, PostInput } from "@/lib/types";
 
@@ -62,6 +63,10 @@ export function PlannerProvider({ children }: { children: React.ReactNode }) {
   const router = useRouter();
 
   const reload = useCallback(async () => {
+    if (typeof window !== "undefined" && shouldLeaveForReset(window.location.href, window.location.pathname)) {
+      window.location.replace(resetUrlPreservingCallback(window.location.href));
+      return;
+    }
     setLoading(true);
     setError(null);
     try {

@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { PASSWORD_RESET_REDIRECT, shouldLeaveForReset, resetUrlPreservingCallback } from "@/lib/recovery";
 import { getSupabase, OWNER_EMAIL } from "@/lib/supabase";
 
 export function LoginForm() {
@@ -13,14 +14,39 @@ export function LoginForm() {
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const [sending, setSending] = useState(false);
+  const [forgot, setForgot] = useState(false);
+  const [email, setEmail] = useState(OWNER_EMAIL);
   const router = useRouter();
 
   useEffect(() => {
+    if (shouldLeaveForReset(window.location.href, window.location.pathname)) {
+      window.location.replace(resetUrlPreservingCallback(window.location.href));
+      return;
+    }
     const supabase = getSupabase();
     void supabase.auth.getSession().then(({ data }) => {
       if (data.session?.user.email === OWNER_EMAIL) router.replace("/");
     });
   }, [router]);
+
+  async function sendReset(event: React.FormEvent) {
+    event.preventDefault();
+    const target = email.trim();
+    if (!target) {
+      setError("Escribí el email.");
+      return;
+    }
+    setSending(true);
+    setError(null);
+    setNotice(null);
+    try {
+      await getSupabase().auth.resetPasswordForEmail(target, { redirectTo: PASSWORD_RESET_REDIRECT });
+    } catch {
+      // La confirmación es la misma si el correo no existe.
+    }
+    setSending(false);
+    setNotice("Si el correo existe, te mandamos un link. Revisá también spam.");
+  }
 
   async function enter(event: React.FormEvent) {
     event.preventDefault();
@@ -96,8 +122,19 @@ export function LoginForm() {
             minLength={8}
           />
         </label>
-        <button type="button" className="block text-sm text-primary" onClick={() => setShow((value) => !value)}>
+        <button type="button" className="block text-sm font-bold text-ink" onClick={() => setShow((value) => !value)}>
           {show ? "Ocultar contraseña" : "Ver contraseña"}
+        </button>
+        <button
+          type="button"
+          className="block text-sm font-bold text-ink underline decoration-pop decoration-2 underline-offset-4"
+          onClick={() => {
+            setForgot((open) => !open);
+            setError(null);
+            setNotice(null);
+          }}
+        >
+          ¿Olvidaste tu contraseña?
         </button>
         {error ? <p className="text-sm text-destructive">{error}</p> : null}
         {notice ? <p className="rounded-2xl bg-pop px-3 py-2 text-sm font-bold text-ink">{notice}</p> : null}
@@ -108,6 +145,23 @@ export function LoginForm() {
           Crear cuenta
         </Button>
       </form>
+      {forgot ? (
+        <form onSubmit={sendReset} className="mt-6 space-y-4">
+          <label className="block space-y-1.5">
+            <Label>Email</Label>
+            <Input
+              type="email"
+              autoComplete="email"
+              value={email}
+              onChange={(event) => setEmail(event.target.value)}
+              required
+            />
+          </label>
+          <Button type="submit" variant="lime" className="w-full" disabled={sending}>
+            {sending ? "Enviando…" : "Enviar link"}
+          </Button>
+        </form>
+      ) : null}
       <p className="mt-8 text-sm text-muted-foreground">
         La primera vez elegí una contraseña y tocá Crear cuenta. Después entrá con esa misma contraseña.
       </p>
